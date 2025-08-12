@@ -4,7 +4,7 @@ CFLAGS  := -Wall -Wextra -std=c11 $(shell sdl2-config --cflags)
 LDFLAGS := $(shell sdl2-config --libs) -lSDL2_ttf
 
 # Add or remove sources as needed
-SRCS := main.c bird.c pipe.c utils.c
+SRCS := main.c game.c bird.c pipe.c utils.c graphics_helper.c
 OBJS := $(SRCS:.c=.o)
 
 # Default target

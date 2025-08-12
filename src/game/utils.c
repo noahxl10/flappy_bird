@@ -5,14 +5,17 @@
 #include "bird.h"
 #include "pipe.h"
 
+
 void seed_random() {
     srand((unsigned int) time(NULL));
 }
+
 
 // Returns a random number between min and max (inclusive)
 int random_in_range(int min, int max) {
     return min + rand() % (max - min + 1);
 }
+
 
 /* Generate a random float in [min, max) */
 float rand_float_range(float min, float max) {
@@ -26,7 +29,9 @@ float rand_float_range(float min, float max) {
     return min + scale * (max - min);
 }
 
+
 bool check_if_bird_hits_rectangle(Rectangle* rect, Bird* bird) {
+    // KEEP IN MIND Y GROWS DOWNWARD
     if (
         (
             // (ball->outer_x_pos > rect->outer_x_neg) 
@@ -38,7 +43,6 @@ bool check_if_bird_hits_rectangle(Rectangle* rect, Bird* bird) {
                 (bird->outer_x_neg < rect->outer_x_pos) &&
                 (bird->outer_x_neg > rect->outer_x_neg)
             )
-            // && (bird->outer_x_neg < rect->outer_x_pos)
         ) &&
         (
             (
@@ -49,12 +53,6 @@ bool check_if_bird_hits_rectangle(Rectangle* rect, Bird* bird) {
                 (bird->outer_x_neg > rect->outer_x_pos) &&
                 (bird->outer_x_neg < rect->outer_x_neg)
             )
-
-            // (bird->outer_y_pos < rect->outer_y_pos) ||
-
-            // (bird->outer_y_neg > rect->outer_y_neg)
-            // (bird->outer_y_pos > rect->outer_y_neg)
-            // (bird->outer_y_neg < rect->outer_y_pos)
         )
     ) {
         printf(
@@ -72,18 +70,18 @@ bool check_if_bird_hits_rectangle(Rectangle* rect, Bird* bird) {
     }
 }
 
+
 bool check_if_bird_hits_pipe_pair(PipePair* pair, Bird* bird) {
     if (!pair || !bird) return true; // Safety check
     
-    // Check collision with both pipes in the pair
+    // check collision with both pipes in the pair
     bool upper_safe = check_if_bird_hits_rectangle(&pair->upper, bird);
     bool lower_safe = check_if_bird_hits_rectangle(&pair->lower, bird);
     
-    // Return false if there's a collision with either pipe
+    // Return false if there's a collision with one of the pipes
     return upper_safe && lower_safe;
 }
 
-// Y GROWS DOWNWARD Y GROWS DOWNWARD
 
 void score_counter(Rectangle* rect, Bird* bird, int* score) {
     if ((rect->x < bird->x) && (rect->scored == 0)) {

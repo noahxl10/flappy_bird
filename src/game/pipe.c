@@ -2,6 +2,7 @@
 #include "constants.h"
 #include "utils.h"
 
+
 void update_rectangle_position(Rectangle *rect, float dx, float dy)
 {
     if (!rect) return;
@@ -18,6 +19,7 @@ void update_rectangle_position(Rectangle *rect, float dx, float dy)
     rect->outer_y_neg = rect->y + rect->h;
 }
 
+
 void draw_rectangle(const Rectangle *rect, SDL_Renderer *renderer)
 {
     if (!rect || !renderer) return;
@@ -32,6 +34,7 @@ void draw_rectangle(const Rectangle *rect, SDL_Renderer *renderer)
     SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
     SDL_RenderFillRect(renderer, &sdl_rect);
 }
+
 
 void check_off_screen(Rectangle *rect) {
     if (rect->x < -10) {
@@ -53,6 +56,7 @@ void check_off_screen(Rectangle *rect) {
     }
 }
 
+
 Rectangle generate_upper_rectangle(int starting_x) {
     int opening = random_in_range(MIN_OPENING, MIN_OPENING + 50);
 
@@ -72,6 +76,7 @@ Rectangle generate_upper_rectangle(int starting_x) {
     };
     return rect;
 }
+
 
 Rectangle generate_lower_rectangle(const Rectangle *upper_rect){
 
@@ -93,6 +98,7 @@ Rectangle generate_lower_rectangle(const Rectangle *upper_rect){
     return rect;
 }
 
+
 PipePair create_pipe_pair(int starting_x) {
     PipePair pair;
     
@@ -112,6 +118,7 @@ PipePair create_pipe_pair(int starting_x) {
     return pair;
 }
 
+
 void update_pipe_pair_position(PipePair *pair, float dx, float dy) {
     if (!pair) return;
     
@@ -120,6 +127,7 @@ void update_pipe_pair_position(PipePair *pair, float dx, float dy) {
     update_rectangle_position(&pair->lower, dx, dy);
 }
 
+
 void draw_pipe_pair(const PipePair *pair, SDL_Renderer *renderer) {
     if (!pair || !renderer) return;
     
@@ -127,6 +135,7 @@ void draw_pipe_pair(const PipePair *pair, SDL_Renderer *renderer) {
     draw_rectangle(&pair->upper, renderer);
     draw_rectangle(&pair->lower, renderer);
 }
+
 
 void check_pipe_pair_off_screen(PipePair *pair) {
     if (!pair) return;

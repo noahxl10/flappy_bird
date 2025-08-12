@@ -1,5 +1,6 @@
 #include "bird.h"
 
+
 void update_bird_position(Bird *bird, float dx, float dy)
 {
     if (!bird) return;
@@ -13,6 +14,7 @@ void update_bird_position(Bird *bird, float dx, float dy)
     bird->outer_y_pos = bird->y;
     bird->outer_y_neg = bird->y + bird->h;
 }
+
 
 void draw_bird(const Bird *bird, SDL_Renderer *renderer)
 {

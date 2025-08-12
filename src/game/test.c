@@ -10,6 +10,7 @@ void seed_random() {
     srand((unsigned int) time(NULL));
 }
 
+
 // Returns a random number between min and max (inclusive)
 int random_in_range(int min, int max) {
     return min + rand() % (max - min + 1);
